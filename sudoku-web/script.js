@@ -189,9 +189,13 @@
         cell.dataset.row = String(r);
         cell.dataset.col = String(c);
 
-        // Thicker borders for 3x3 boxes
-        if (c === 2 || c === 5) cell.classList.add("box-right");
-        if (r === 2 || r === 5) cell.classList.add("box-bottom");
+        // Thick borders for Sudoku boxes and edges
+        if (c === 0) cell.classList.add("edge-left");
+        if (r === 0) cell.classList.add("edge-top");
+        if (c === 8) cell.classList.add("edge-right");
+        if (r === 8) cell.classList.add("edge-bottom");
+        if (c === 2 || c === 5) cell.classList.add("thick-right");
+        if (r === 2 || r === 5) cell.classList.add("thick-bottom");
 
         if (puzzle[r][c] !== 0) {
           cell.textContent = String(puzzle[r][c]);

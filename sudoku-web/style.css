@@ -138,12 +138,12 @@ select, .btn {
   height: min(90vw, 560px);
   background: var(--panel);
   border-radius: 14px;
-  padding: 10px;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   grid-template-rows: repeat(9, 1fr);
-  gap: 2px;
-  border: 1px solid rgba(255,255,255,0.08);
+  gap: 0;
+  border: 3px solid var(--grid-strong);
   position: relative;
   box-shadow: 0 10px 30px rgba(12, 16, 36, 0.45), inset 0 0 0 1px rgba(255,255,255,0.02);
 }
@@ -154,20 +154,27 @@ select, .btn {
   font-weight: 700;
   font-size: clamp(18px, 4vw, 26px);
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-  border-radius: 8px;
   color: var(--text);
   user-select: none;
   position: relative;
   outline: none;
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid var(--grid);
   transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   min-width: 0;
 }
 
+.cell.edge-left { border-left-width: 3px; }
+.cell.edge-top { border-top-width: 3px; }
+.cell.edge-right { border-right-width: 3px; }
+.cell.edge-bottom { border-bottom-width: 3px; }
+
+.cell.thick-right { border-right-width: 3px; }
+.cell.thick-bottom { border-bottom-width: 3px; }
+
 .cell.readonly {
   color: #cfd6ff;
   background: linear-gradient(180deg, rgba(108,140,255,0.08), rgba(85,208,255,0.05));
-  border-color: rgba(108,140,255,0.2);
+  border-color: var(--grid);
 }
 
 .cell.selected {
@@ -193,44 +200,6 @@ select, .btn {
 .cell .pencil {
   font-size: 12px;
   color: var(--muted);
-}
-
-.board::before,
-.board::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-
-.board .cell {
-  /* Draw thicker borders for 3x3 boxes */
-}
-
-.cell {
-  /* custom thicker borders via shadows to avoid grid-gap issues */
-  box-shadow:
-    0 -1px 0 rgba(255,255,255,0.03) inset,
-    -1px 0 0 rgba(255,255,255,0.03) inset;
-}
-
-.cell.box-right {
-  box-shadow:
-    2px 0 0 var(--grid-strong) inset,
-    0 -1px 0 rgba(255,255,255,0.03) inset,
-    -1px 0 0 rgba(255,255,255,0.03) inset;
-}
-.cell.box-bottom {
-  box-shadow:
-    0 2px 0 var(--grid-strong) inset,
-    0 -1px 0 rgba(255,255,255,0.03) inset,
-    -1px 0 0 rgba(255,255,255,0.03) inset;
-}
-.cell.box-right.box-bottom {
-  box-shadow:
-    2px 0 0 var(--grid-strong) inset,
-    0 2px 0 var(--grid-strong) inset,
-    0 -1px 0 rgba(255,255,255,0.03) inset,
-    -1px 0 0 rgba(255,255,255,0.03) inset;
 }
 
 .keypad {
