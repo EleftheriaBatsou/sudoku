@@ -31,7 +31,7 @@ body {
   margin: 0 auto;
   padding: 16px;
   display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-rows: auto auto auto 1fr auto auto;
   gap: 16px;
   min-height: 100%;
 }
@@ -100,18 +100,32 @@ select, .btn {
   transition: transform 0.05s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.btn:hover {
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:hover:not([disabled]) {
   border-color: rgba(255,255,255,0.2);
   transform: translateY(-1px);
 }
 
-.btn:active {
+.btn:active:not([disabled]) {
   transform: translateY(0);
 }
 
 .btn-accent {
   background: linear-gradient(90deg, rgba(108,140,255,0.12), rgba(85,208,255,0.12));
   border-color: rgba(108,140,255,0.4);
+}
+
+.howto {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .board-wrapper {
